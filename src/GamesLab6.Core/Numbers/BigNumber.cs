@@ -188,6 +188,9 @@ public sealed class BigNumber : IComparable<BigNumber>, IEquatable<BigNumber>
     private static (BigNumber Numerator, BigNumber Denominator) ToFraction(double value)
     {
         if (!double.IsFinite(value) || value < 0) throw new ArgumentOutOfRangeException(nameof(value));
+        // У double есть -0.0, который равен нулю, но форматируется как "-0".
+        if (value == 0) return (Zero, One);
+
         // double используется только на границе API. Переводим коэффициент
         // из десятичной записи в целую дробь и дальше считаем блоками int.
         string text = value.ToString("R", CultureInfo.InvariantCulture);
